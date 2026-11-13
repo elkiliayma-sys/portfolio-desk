@@ -1,0 +1,46 @@
+# Continuous integration: C++ tests, Python tests (with the native module built) and the frontend build.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the C++ unit tests
+        run: |
+          cd cpp_core
+          g++ -std=c++20 -Wall -Wextra -O2 -Iinclude src/risk_engine.cpp tests/test_risk_engine.cpp -o test_risk_engine
+          ./test_risk_engine
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies (CPU-only PyTorch keeps the job fast)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Build the native risk engine
+        run: cd cpp_core && python setup.py build_ext --inplace
+      - name: Run the tests (includes C++/Python parity and the API tests)
+        run: python -m pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Type-check and build
+        run: |
+          cd frontend_ui
+          npm ci
+          npm run build

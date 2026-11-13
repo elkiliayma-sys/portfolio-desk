@@ -1,0 +1,19 @@
+services:
+  portfolio-desk:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PD_TICKERS: "AAPL,MSFT,NVDA,JPM,GS"
+      PD_CAPITAL: "100000"
+      PD_MAX_CVAR: "0.05"
+      PD_MAX_DRAWDOWN: "0.15"
+      PD_TICK_SECONDS: "5"
+      PD_FORECASTER: "lstm"
+      # PD_API_TOKEN: "change-me"      # uncomment to require an API key
+    volumes:
+      - portfolio-data:/app/data      # keeps positions and the decision history across restarts
+    restart: unless-stopped
+
+volumes:
+  portfolio-data:

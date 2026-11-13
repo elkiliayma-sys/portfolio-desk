@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+
+# C++ Build outputs
+cpp_core/build/
+*.pyd
+*.obj
+*.lib
+*.exp
+*.dll
+*.so
+
+# Node / Frontend
+frontend_ui/node_modules/
+frontend_ui/dist/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Local database
+data/
+*.db
+.pytest_cache/

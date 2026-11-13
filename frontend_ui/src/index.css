@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: #0b2a3c;
+  background-color: #e6f2f7;
+  background-image:
+    radial-gradient(60rem 40rem at 8% -10%, rgba(125, 211, 252, 0.55), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgba(94, 234, 212, 0.28), transparent 55%),
+    radial-gradient(60rem 40rem at 50% 115%, rgba(186, 230, 253, 0.65), transparent 60%);
+  background-attachment: fixed;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft glacier glow slowly drifting in the background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(28rem 28rem at 20% 30%, rgba(255, 255, 255, 0.55), transparent 65%),
+    radial-gradient(24rem 24rem at 80% 70%, rgba(159, 208, 226, 0.45), transparent 65%);
+  animation: drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/80 rounded-2xl shadow-glass;
+  }
+  .card-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-mute;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .btn-primary {
+    @apply bg-glacier-600 hover:bg-glacier-700 text-white text-sm font-medium px-4 py-2 rounded-lg
+           transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply text-glacier-700 bg-white/60 hover:bg-white border border-glacier-200 text-xs font-medium
+           px-2.5 py-1 rounded-md transition-colors;
+  }
+  .input-glass {
+    @apply bg-white/70 border border-glacier-200 rounded-lg px-3 py-2 text-sm text-ink
+           focus:outline-none focus:ring-2 focus:ring-glacier-400/60 focus:border-glacier-400;
+  }
+}
+
+@keyframes drift { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.08); } }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+@keyframes ring { 0% { opacity: 0.55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.14); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes sheen { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+
+.flow-line { stroke-dasharray: 6 6; animation: dash 1s linear infinite; }
+.node-ring { transform-box: fill-box; transform-origin: center; animation: ring 1.8s ease-out infinite; }
+.fade-up { animation: fadeUp 0.45s ease both; }
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.reveal-in { opacity: 1; transform: none; }
+
+.title-sheen {
+  background: linear-gradient(100deg, #0b2a3c 30%, #2b94b8 50%, #0b2a3c 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, .flow-line, .node-ring, .fade-up, .title-sheen { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
