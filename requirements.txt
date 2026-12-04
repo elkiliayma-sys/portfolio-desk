@@ -5,6 +5,5 @@ numpy>=1.24
 pandas>=2.0
 yfinance>=0.2.40
 feedparser>=6.0
-torch>=2.0
 pybind11>=2.11
 setuptools>=65

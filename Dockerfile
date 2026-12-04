@@ -16,8 +16,7 @@ WORKDIR /app
 
 # CPU-only PyTorch first (much smaller than the CUDA build), then the other dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
-    && pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY python_backend ./python_backend
 COPY cpp_core ./cpp_core
@@ -33,4 +32,4 @@ RUN mkdir -p /app/data
 VOLUME /app/data
 
 EXPOSE 8000
-CMD ["uvicorn", "python_backend.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn python_backend.api:app --host 0.0.0.0 --port ${PORT:-8000}"]
