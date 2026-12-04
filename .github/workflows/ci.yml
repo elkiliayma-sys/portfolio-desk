@@ -23,9 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies (CPU-only PyTorch keeps the job fast)
+      - name: Install dependencies
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt
       - name: Build the native risk engine
         run: cd cpp_core && python setup.py build_ext --inplace
